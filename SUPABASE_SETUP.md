@@ -65,12 +65,11 @@ The authenticated function is now in `supabase/functions/trip-data/index.ts`. It
 From a computer with the Supabase CLI installed, run these commands in a local clone of this repository:
 
 ```bash
-supabase login
-supabase link --project-ref ucgokqfvvskvtogsdmdb
-supabase db push
-supabase functions deploy trip-data
+npx supabase login
+npx supabase link --project-ref ucgokqfvvskvtogsdmdb
+npx supabase functions deploy trip-data
 ```
 
-If you already ran the SQL manually in the Supabase SQL Editor, you can omit `supabase db push`.
+Run `supabase/schema.sql` manually in the Supabase SQL Editor as described above; this repository currently keeps it as a setup script, not a CLI migration.
 
 The function requires a signed-in user and uses the caller-scoped Supabase client, so the database membership allowlist and Row Level Security policies remain in force. The browser app still needs its login and sync code connected to this function before shared changes will appear in the website.
