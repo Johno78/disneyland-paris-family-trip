@@ -56,3 +56,21 @@ Until the connection is completed, the live website continues to save separately
 - A shared record that can be used from phones, tablets and computers.
 
 Transport links remain as they are. Live transport feeds and taxi booking integrations are a separate later step.
+
+
+## 6. Deploy the shared-data Edge Function
+
+The authenticated function is now in `supabase/functions/trip-data/index.ts`. It uses `@supabase/server` directly as an Edge Function import, so you do **not** run `npm install @supabase/server` inside this static GitHub Pages project.
+
+From a computer with the Supabase CLI installed, run these commands in a local clone of this repository:
+
+```bash
+supabase login
+supabase link --project-ref ucgokqfvvskvtogsdmdb
+supabase db push
+supabase functions deploy trip-data
+```
+
+If you already ran the SQL manually in the Supabase SQL Editor, you can omit `supabase db push`.
+
+The function requires a signed-in user and uses the caller-scoped Supabase client, so the database membership allowlist and Row Level Security policies remain in force. The browser app still needs its login and sync code connected to this function before shared changes will appear in the website.
