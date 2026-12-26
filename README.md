@@ -10,7 +10,7 @@ A mobile-friendly trip planner for the Marsden-Obriens and the Naughtons, hosted
 
 ## Shared family access
 
-The Supabase database schema and setup instructions are in [SUPABASE_SETUP.md](SUPABASE_SETUP.md). The website still uses browser-local storage until the Supabase project is created and its public connection details are added to the app.
+Both families can sign in and share one plan. To switch the logins on, follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Without signing in, the planner still works and saves on that device only.
 
 ## Hosting
 
