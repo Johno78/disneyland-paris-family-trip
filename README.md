@@ -6,6 +6,8 @@ A mobile-friendly trip planner for the Marsden-Obriens and the Naughtons, hosted
 
 - Itinerary, ride wishlist, food and dining, packing, budget and trip details
 - Individual people and their ride / attraction / activity lists
+- Map of both parks with live queue times, food, shows and shared pins
+- Live queue and show times, weather, countdown, euro converter and handy travel info
 - Transport links for public transport, Google Maps, Uber and G7 taxis
 
 ## Shared family access
