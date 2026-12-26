@@ -1,6 +1,6 @@
 # Our Disneyland Paris Family Trip
 
-A mobile-friendly trip planner for the Marsden-Obriens and the Naughtons, hosted on GitHub Pages.
+A mobile-friendly trip planner for the Marsden-Obriens & Naughtons, hosted on GitHub Pages.
 
 ## Current features
 
@@ -12,7 +12,7 @@ A mobile-friendly trip planner for the Marsden-Obriens and the Naughtons, hosted
 
 ## Shared family access
 
-Both families can sign in and share one plan. To switch the logins on, follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Without signing in, the planner still works and saves on that device only.
+Everyone can sign in and share one plan. To switch the logins on, follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md). Without signing in, the planner still works and saves on that device only.
 
 ## Hosting
 

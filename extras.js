@@ -113,7 +113,7 @@ function drawPlaces(){
 }
 function setKind(k,b){kind=k;$('mapSearch').value='';document.querySelectorAll('#mapKinds button').forEach(x=>x.classList.toggle('active',x===b));drawPlaces()}
 function wishFromMap(id){const p=places.find(x=>x.id===id);if(!p||onWishlist(p.name))return;db.rides.push({id:Date.now()+Math.random(),name:p.name,priority:'Must do',family:'Everyone',park:p.park,done:false});persist();map.closePopup();drawPlaces()}
-function foodFromMap(id){const p=places.find(x=>x.id===id);if(!p)return;db.food.push({id:Date.now()+Math.random(),name:p.name,when:'',family:'Both families',status:'Idea'});persist();map.closePopup();$('mapNote').textContent=p.name+' added to Food & dining.'}
+function foodFromMap(id){const p=places.find(x=>x.id===id);if(!p)return;db.food.push({id:Date.now()+Math.random(),name:p.name,when:'',family:'Everyone',status:'Idea'});persist();map.closePopup();$('mapNote').textContent=p.name+' added to Food & dining.'}
 function togglePin(on){pinMode=on??!pinMode;$('pinBtn').textContent=pinMode?'Cancel':'Drop a pin';$('mapBox').classList.toggle('pinning',pinMode);if(pinMode)$('mapNote').textContent='Tap the map where you want the pin.'}
 function addPin(la,ln,suggest=''){togglePin(false);const name=(prompt('What is this place?',suggest)||'').trim();if(!name)return;db.pins.push({id:Date.now()+Math.random(),name,la,ln});persist();$('mapNote').textContent=name+' pinned.'}
 function drawPins(){
@@ -140,7 +140,7 @@ function showParks(){map.setView([48.8695,2.7772],15);map.closePopup()}
 /* ---------- Overview: countdown and weather ---------- */
 function renderCountdown(){
   const a=db.details?.arrival,b=$('statTwo'),l=$('statTwoLabel');
-  if(!a){b.textContent='2';l.textContent='Families travelling';return}
+  if(!a){b.textContent='1';l.textContent='Big family';return}
   const n=Math.round((Date.parse(a+'T00:00Z')-Date.parse(new Date().toLocaleDateString('en-CA')+'T00:00Z'))/864e5);
   b.textContent=n>0?n:n===0?'Today!':'✦';l.textContent=n>0?(n===1?'Day to go':'Days to go'):n===0?'We are off':'Trip started';
 }
@@ -166,7 +166,8 @@ function useEuros(){const e=Number($('euros').value);if(!rate||!(e>0))return;$('
 const BASICS=['Passports','Travel insurance details','Park tickets and hotel booking','European plug adaptors','Phone chargers and power banks','Warm coats, hats and gloves','Waterproofs or ponchos','Comfy walking shoes','Refillable water bottles','Medicines and plasters','Snacks for the queues'];
 function addBasics(){const add=BASICS.filter(n=>!db.packing.some(p=>sameName(p.name,n)));if(!add.length){alert('Those are all on the list already.');return}add.forEach(name=>db.packing.push({id:Date.now()+Math.random(),name,family:'Shared',done:false}));persist()}
 
-function renderExtras(){renderCountdown();drawPins();if(liveAt)renderLive();if(map&&places.length)drawPlaces()}
+function renderWho(){$('whosGoing').textContent=db.people.length?db.people.map(p=>p.name).join(', '):'All in it together.'}
+function renderExtras(){renderWho();renderCountdown();drawPins();if(liveAt)renderLive();if(map&&places.length)drawPlaces()}
 function onTab(name){if(name==='map')showMap();if(name==='live')showLive();if(name==='budget'&&!rate)loadRate();if(['rides','people','dining'].includes(name))loadPlaces()}
 $('rideName').addEventListener('change',()=>{const p=places.find(x=>sameName(x.name,v('rideName')));if(p)$('ridePark').value=p.park});
 setInterval(()=>{if(document.hidden)return;if(!$('live').classList.contains('hidden'))showLive();else if(!$('map').classList.contains('hidden')&&map)loadLive().then(drawPlaces)},60000);
