@@ -79,7 +79,7 @@ async function loadSharedData(){
 async function initSharedApp(){
   const gate=document.getElementById('authGate'),msg=document.getElementById('authMessage');
   if(!window.supabase?.createClient){msg.textContent='Could not load the secure sign-in service. Refresh and try again.';return;}
-  supabaseClient=window.supabase.createClient('https://ucgokqfvvskvtogsdmdb.supabase.co','sb_publishable_7yjCDGrz9mMFrCLdGkTeXw_UJm0N');
+  supabaseClient=window.supabase.createClient('https://ucgokqfvvskvtogsdmdb.supabase.co','sb_publishable_7yjCDGrz9mMFrCLdGkTeXw_UJm0UNoi');
   async function enter(user){
     const {data:member,error:memberError}=await supabaseClient.from('trip_members').select('role').eq('user_id',user.id).maybeSingle();
     if(memberError||!member){msg.textContent='This account has not been authorised for this trip. Contact the family organiser.';await supabaseClient.auth.signOut();return;}
